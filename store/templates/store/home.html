@@ -1,0 +1,225 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}eCommerce Home{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow">Shop the latest trends</p>
+                <h1>Premium products, curated for your modern lifestyle.</h1>
+                <p>Discover the best electronics, fashion, and home essentials with fast shipping and exclusive offers.</p>
+                <div class="hero-actions">
+                    <a href="#featured" class="btn btn-primary">Shop Featured</a>
+                    <a href="#categories" class="btn btn-secondary">Browse Categories</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <strong>4.9/5</strong>
+                        <span>Customer rating</span>
+                    </div>
+                    <div>
+                        <strong>Fast delivery</strong>
+                        <span>Across the country</span>
+                    </div>
+                    <div>
+                        <strong>24/7</strong>
+                        <span>Customer support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <span class="badge">New Arrival</span>
+                    <div class="product-visual">
+                        <img src="{% static 'images/image.avif' %}" alt="Featured product">
+                    </div>
+                    <h2>Smart Minimal Speaker</h2>
+                    <p>Modern sound for the home and office.</p>
+                    <div class="price-row">
+                        <strong>$129</strong>
+                        <a href="#offers" class="text-link">View offer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories" class="section categories-section">
+        <div class="container section-header">
+            <div>
+                <p class="eyebrow">Shop by category</p>
+                <h2>Find products by category.</h2>
+            </div>
+            <a href="#category-products" class="text-link">Browse all</a>
+        </div>
+        <div class="category-slider">
+            {% for category in categories %}
+            <a href="{% url 'category_products' category.slug %}" class="category-card category-slide">
+                <div class="category-badge">{{ category.name|slice:":1" }}</div>
+                <div>
+                    <h3>{{ category.name }}</h3>
+                    <span>{{ category.product_set.count }} products</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="category-products" class="section category-products-section">
+        <div class="container section-header">
+            <div>
+                <p class="eyebrow">Category collections</p>
+                <h2>Explore products grouped by category.</h2>
+            </div>
+        </div>
+        {% for category_block in category_products %}
+        <div class="category-products-row">
+            <div class="category-row-header">
+                <div>
+                    <h3>{{ category_block.category.name }}</h3>
+                    <p>{{ category_block.category.product_set.count }} items available</p>
+                </div>
+                <a href="{% url 'category_products' category_block.category.slug %}" class="text-link">View all</a>
+            </div>
+            <div class="products-grid">
+                {% for product in category_block.products %}
+                <article class="product-card">
+                    <div class="product-image">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                    </div>
+                    <div class="product-details">
+                        <h3>{{ product.name }}</h3>
+                        <div class="price-row">
+                            <strong>{{ product.price }}</strong>
+                            <span class="product-tag">{{ product.category.name }}</span>
+                        </div>
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary btn-small">Add to cart</a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section id="featured" class="section featured-section">
+        <div class="container section-header">
+            <div>
+                <p class="eyebrow">Top picks</p>
+                <h2>Featured products you’ll love.</h2>
+            </div>
+            <a href="#offers" class="text-link">Explore more</a>
+        </div>
+        <div class="products-grid">
+            {% for product in products %}
+            <article class="product-card">
+                
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+                <div class="product-details">
+                    <h3>{{ product.name }}</h3>
+                                        <div class="price-row">
+                        <strong>{{ product.price }}</strong>
+                        <span class="product-tag">{{ product.category.name }}</span>
+                    </div>
+                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary btn-small">Add to cart</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="offers" class="section offers-section">
+        <div class="container section-header">
+            <div>
+                <p class="eyebrow">Limited time</p>
+                <h2>Special offers just for you.</h2>
+            </div>
+            <a href="#newsletter" class="text-link">Claim now</a>
+        </div>
+        <div class="offers-grid">
+            {% for offer in special_offers %}
+            <article class="offer-card">
+                <span class="offer-tag">{{ offer.tag }}</span>
+                <h3>{{ offer.title }}</h3>
+                <p>{{ offer.description }}</p>
+                <a href="#" class="btn btn-outline">{{ offer.cta }}</a>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="reviews" class="section reviews-section">
+        <div class="container section-header">
+            <div>
+                <p class="eyebrow">What customers say</p>
+                <h2>Trusted reviews from happy shoppers.</h2>
+            </div>
+        </div>
+        <div class="reviews-grid">
+            {% for review in reviews %}
+            <article class="review-card">
+                <p>“{{ review.quote }}”</p>
+                <div class="review-author">
+                    <div class="avatar">{{ review.initials }}</div>
+                    <div>
+                        <strong>{{ review.name }}</strong>
+                        <span>{{ review.role }}</span>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="newsletter" class="section newsletter-section">
+        <div class="container newsletter-card">
+            <div>
+                <p class="eyebrow">Stay in the loop</p>
+                <h2>Subscribe for exclusive updates and deals.</h2>
+                <p>Get the latest arrivals, member-only discounts, and product launches directly to your inbox.</p>
+            </div>
+            <form class="newsletter-form" action="#">
+                <input type="email" placeholder="Enter your email" aria-label="Email address">
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="container footer-grid">
+            <div>
+                <a href="/" class="brand footer-brand">eMarket</a>
+                <p>Modern marketplace for gadgets, home goods, and lifestyle essentials.</p>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Support</a>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+                <a href="#">Trust & Safety</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <span>hello@emarket.com</span>
+                <span>+1 800 123 456</span>
+                <span>San Francisco, CA</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 eMarket. Designed for modern shopping.</p>
+        </div>
+    </footer>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "store/base.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+    <section class="section cart-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Shopping Cart</p>
+                    <h2>Review your order before checkout.</h2>
+                </div>
+                <a href="{% url 'home' %}" class="text-link">Continue shopping</a>
+            </div>
+
+            <div class="cart-grid">
+                <div class="cart-items">
+                    {% for item in cart_items %}
+                    <article class="cart-item">
+                        <div class="cart-item-meta">
+                            <h3>{{ item.product.name }}</h3>
+                            <p>{{ item.product.description|truncatechars:120 }}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <form action="{% url 'update_cart' %}" method="post" class="cart-update-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="cart_id" value="{{ item.id }}">
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" class="quantity-input">
+                                <button type="submit" class="btn btn-secondary">Update</button>
+                            </form>
+                            <a href="{% url 'remove_cart' item.id %}" class="btn btn-outline">Remove</a>
+                        </div>
+                        <div class="cart-item-details">
+                            <span>Qty: {{ item.quantity }}</span>
+                            <span>Rs {{ item.total_price|floatformat:2 }}</span>
+                        </div>
+                    </article>
+                    {% empty %}
+                        <p>Your cart is empty.</p>
+                    {% endfor %}
+                </div>
+
+                <aside id="cart-summary" class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong>{{ subtotal }}</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <strong>{{ shipping }}</strong>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <strong>{{ total }}</strong>
+                        </div>
+                        <a href="{% url 'checkout' %}" class="btn btn-primary checkout-btn">Proceed to checkout</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+{% endblock %}

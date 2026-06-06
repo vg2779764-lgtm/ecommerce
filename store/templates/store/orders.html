@@ -1,0 +1,33 @@
+{% extends "store/base.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+    <section class="section featured-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Order History</p>
+                    <h2>Your previous purchases</h2>
+                </div>
+            </div>
+
+            {% if orders %}
+                <div class="products-grid">
+                    {% for order in orders %}
+                    <article class="product-card">
+                        <h3>Order #{{ order.id }}</h3>
+                        <p>Status: {{ order.status }}</p>
+                        <p>Total: ${{ order.total_amount|floatformat:2 }}</p>
+                        <p>Placed: {{ order.created_at|date:'M d, Y H:i' }}</p>
+                        <p>{{ order.items.count }} item{{ order.items.count|pluralize }}</p>
+                        <a href="{% url 'order_invoice' order.id %}" class="btn btn-primary btn-small">View invoice</a>
+                    </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No orders found yet. Start shopping to place your first order.</p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

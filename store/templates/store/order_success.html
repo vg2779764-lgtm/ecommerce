@@ -1,0 +1,16 @@
+{% extends "store/base.html" %}
+
+{% block title %}Order Completed{% endblock %}
+
+{% block content %}
+    <section class="section newsletter-section">
+        <div class="container newsletter-card">
+            <div>
+                <p class="eyebrow">Thank you</p>
+                <h2>Your order has been placed.</h2>
+                <p>Your purchase is confirmed. You can view your full order history and invoices from the Orders page.</p>
+                <a href="{% url 'my_orders' %}" class="btn btn-primary">View my orders</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

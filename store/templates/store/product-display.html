@@ -1,0 +1,38 @@
+﻿{% extends "store/base.html" %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+    <section class="section products-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Shop all products</p>
+                    <h2>Explore our catalog</h2>
+                </div>
+                <a href="{% url 'home' %}" class="text-link">Back to home</a>
+            </div>
+
+            <div class="product-grid">
+                {% for product in products %}
+                <article class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                    {% else %}
+                        <div class="product-image"></div>
+                    {% endif %}
+
+                    <div class="product-details">
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description|truncatechars:100 }}</p>
+                        <div class="price">₹{{ product.price }}</div>
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary">Add to cart</a>
+                    </div>
+                </article>
+                {% empty %}
+                    <h2>No products available</h2>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

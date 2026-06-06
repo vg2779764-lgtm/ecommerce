@@ -1,0 +1,52 @@
+{% extends "store/base.html" %}
+
+{% block title %}Invoice #{{ order.id }}{% endblock %}
+
+{% block content %}
+    <section class="section featured-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Invoice</p>
+                    <h2>Order #{{ order.id }}</h2>
+                </div>
+                <a href="{% url 'my_orders' %}" class="text-link">Back to orders</a>
+            </div>
+
+            <article class="product-card">
+                <h3>Order details</h3>
+                <p><strong>Status:</strong> {{ order.status }}</p>
+                <p><strong>Placed:</strong> {{ order.created_at|date:'M d, Y H:i' }}</p>
+                {% if payment %}
+                <p><strong>Payment ID:</strong> {{ payment.payment_id }}</p>
+                {% else %}
+                <p><strong>Payment ID:</strong> N/A</p>
+                {% endif %}
+            </article>
+
+            <article class="product-card">
+                <h3>Shipping address</h3>
+                <p>{{ order.shipping_address.full_name }}</p>
+                <p>{{ order.shipping_address.address }}</p>
+                <p>{{ order.shipping_address.city }}, {{ order.shipping_address.state }} {{ order.shipping_address.pincode }}</p>
+                <p>{{ order.shipping_address.country }}</p>
+                <p>{{ order.shipping_address.phone }}</p>
+            </article>
+
+            <article class="product-card">
+                <h3>Order items</h3>
+                {% for item in items %}
+                <div class="summary-row">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <strong>${{ item.subtotal|floatformat:2 }}</strong>
+                </div>
+                {% endfor %}
+                <div class="summary-divider"></div>
+                <div class="summary-row">
+                    <span>Order total</span>
+                    <strong>${{ order.total_amount|floatformat:2 }}</strong>
+                </div>
+            </article>
+        </div>
+    </section>
+{% endblock %}
